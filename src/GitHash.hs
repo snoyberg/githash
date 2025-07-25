@@ -118,17 +118,32 @@ giCommitCount = _giCommitCount
 giCommitMessage :: GitInfo -> String
 giCommitMessage = _giCommitMessage
 
--- | The output of @git describe --always@ for the most recent commit.
+-- | The output of @git describe --always --long@ for the most recent commit.
 --
 -- @since 0.1.4.0
 giDescribe :: GitInfo -> String
 giDescribe = _giDescribe
 
--- | The output of @git describe --always --tags@ for the most recent commit.
+-- | The output of @git describe --always --long --dirty@
+-- for the most recent commit.
+--
+-- @since 0.1.8.0
+giDescribeDirty :: GitInfo -> String
+giDescribeDirty = _giDescribe
+
+-- | The output of @git describe --always --tags@
+-- for the most recent commit.
 --
 -- @since 0.1.5.0
 giTag :: GitInfo -> String
 giTag = _giTag
+
+-- | The output of @git describe --always --tags --dirty@
+-- for the most recent commit.
+--
+-- @since 0.1.8.0
+giTagDirty :: GitInfo -> String
+giTagDirty = _giTag
 
 -- | The files used to determine whether recompilation is necessary in splices.
 --
@@ -255,7 +270,11 @@ getGitInfo root = try $ do
 
   _giDescribe <- run ["describe", "--always", "--long"]
 
+  _giDescribeDirty <- run ["describe", "--always", "--long", "--dirty"]
+
   _giTag <- run ["describe", "--always", "--tags"]
+
+  _giTagDirty <- run ["describe", "--always", "--tags", "--dirty"]
 
   return GitInfo {..}
 
